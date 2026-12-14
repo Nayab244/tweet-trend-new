@@ -4,10 +4,13 @@ pipeline {
             label 'maven'
         }
     }
+environment {
+    PATH = "/opt/apache-maven-3.10.3/bin:$PATH"
+}
     stages {
-        stage('clone-code') {
+        stage('build') {
             steps {
-                git branch: 'main', url: 'https://github.com/Nayab244/tweet-trend-new.git'
+                sh 'mvn clean deploy'
             }
         }
     }
