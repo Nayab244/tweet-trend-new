@@ -4,9 +4,9 @@ pipeline {
             label 'maven'
         }
     }
-environment {
-    PATH = "/opt/apache-maven-3.10.3/bin:$PATH"
-}
+    environment {
+        PATH = "/opt/apache-maven-3.10.3/bin:$PATH"
+    }
     stages {
         stage('build') {
             steps {
@@ -14,3 +14,4 @@ environment {
             }
         }
     }
+}
